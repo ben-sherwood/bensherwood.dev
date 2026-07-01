@@ -34,24 +34,28 @@ export function ScreenshotLightbox({ screenshots, index, onClose, onPrev, onNext
           </button>
         </div>
 
-        {/* Image + navigation */}
-        <div className="flex items-center gap-3 p-4">
-          <button
-            onClick={onPrev}
-            aria-label="Previous screenshot"
-            className="font-mono text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 border border-gray-300 dark:border-gray-600 hover:border-blue-500 dark:hover:border-blue-500 transition-colors px-3 py-2 shrink-0"
-          >
-            {'[←]'}
-          </button>
+        {/* Image */}
+        <div className="p-4 pb-3">
           <img
             src={screenshots[index]}
             alt={`Screenshot ${index + 1}`}
-            className="flex-1 max-h-[70vh] object-contain"
+            className="w-full max-h-[70vh] object-contain"
           />
+        </div>
+
+        {/* Navigation */}
+        <div className="flex items-center justify-between px-4 pb-4">
+          <button
+            onClick={onPrev}
+            aria-label="Previous screenshot"
+            className="font-mono text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 border border-gray-300 dark:border-gray-600 hover:border-blue-500 dark:hover:border-blue-500 transition-colors px-3 py-2"
+          >
+            {'[←]'}
+          </button>
           <button
             onClick={onNext}
             aria-label="Next screenshot"
-            className="font-mono text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 border border-gray-300 dark:border-gray-600 hover:border-blue-500 dark:hover:border-blue-500 transition-colors px-3 py-2 shrink-0"
+            className="font-mono text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 border border-gray-300 dark:border-gray-600 hover:border-blue-500 dark:hover:border-blue-500 transition-colors px-3 py-2"
           >
             {'[→]'}
           </button>
