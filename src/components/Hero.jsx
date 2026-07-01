@@ -26,7 +26,7 @@ export function Hero() {
               Hello, I&apos;m
             </p>
             <h1 className="font-mono text-5xl sm:text-6xl font-bold leading-none mb-8">
-              Ben Sherwood
+              ben sherwood
               <span className="cursor-blink text-blue-600 dark:text-blue-400">_</span>
             </h1>
             <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-10 max-w-sm">
