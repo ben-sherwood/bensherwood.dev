@@ -2,7 +2,11 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   darkMode: 'class',
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        mono: ['"Space Mono"', 'ui-monospace', 'monospace'],
+      },
+    },
   },
   plugins: [],
 }

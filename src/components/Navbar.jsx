@@ -28,9 +28,6 @@ export function Navbar({ toggleTheme, theme }) {
       <div className="max-w-5xl mx-auto px-6 flex items-center justify-between h-16">
         <span className="font-semibold tracking-tight">Ben Sherwood</span>
         <div className="flex items-center gap-6">
-          <a href="#skills" className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors">
-            Skills
-          </a>
           <a href="#projects" className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors">
             Projects
           </a>
