@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react'
 import { ScreenshotLightbox } from './ScreenshotLightbox'
+import { ClaudeMdMapperModal } from './ClaudeMdMapperModal'
 
 export function ProjectModal({ project, onClose }) {
   const [lightboxIndex, setLightboxIndex] = useState(null)
+  const [searchOpen, setSearchOpen] = useState(false)
   const screenshots = project.screenshots ?? []
 
   useEffect(() => {
     const onKey = e => {
-      if (e.key === 'Escape' && lightboxIndex === null) onClose()
+      if (e.key === 'Escape' && lightboxIndex === null && !searchOpen) onClose()
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [onClose, lightboxIndex])
+  }, [onClose, lightboxIndex, searchOpen])
 
   const openLightbox = i => setLightboxIndex(i)
   const closeLightbox = () => setLightboxIndex(null)
@@ -69,7 +71,15 @@ export function ProjectModal({ project, onClose }) {
             )}
 
             {/* Action links */}
-            <div className="flex gap-3">
+            <div className="flex gap-3 flex-wrap">
+              {project.interactive === 'claude-md-mapper' && (
+                <button
+                  onClick={() => setSearchOpen(true)}
+                  className="px-5 py-2.5 bg-blue-600 text-white text-sm font-mono hover:bg-blue-700 transition-colors"
+                >
+                  ./search
+                </button>
+              )}
               {screenshots.length > 0 && (
                 <button
                   onClick={() => openLightbox(0)}
@@ -111,6 +121,9 @@ export function ProjectModal({ project, onClose }) {
           onPrev={prevShot}
           onNext={nextShot}
         />
+      )}
+      {searchOpen && (
+        <ClaudeMdMapperModal onClose={() => setSearchOpen(false)} />
       )}
     </>
   )
